@@ -31,3 +31,80 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+
+
+# IntelliJ project files
+out/
+
+# =========================
+# Maven
+# =========================
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.properties
+
+# =========================
+# Java
+# =========================
+*.class
+*.log
+hs_err_pid*
+
+# =========================
+# Spring Boot
+# =========================
+spring.log
+
+# =========================
+# Environment / Secrets
+# =========================
+.env
+.env.*
+!.env.example
+
+# Application local configuration
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# =========================
+# OS generated files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# =========================
+# Build files
+# =========================
+*.jar
+*.war
+*.ear
+
+# =========================
+# Coverage / Test reports
+# =========================
+coverage/
+jacoco.exec
+
+# =========================
+
