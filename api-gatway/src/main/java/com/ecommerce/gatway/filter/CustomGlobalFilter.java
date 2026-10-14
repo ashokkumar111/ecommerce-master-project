@@ -9,7 +9,7 @@ import reactor.core.publisher.Mono;
 @Component
 public class CustomGlobalFilter implements GlobalFilter {
     /**Work of GlobalFilter
-     * 1. Request ko intercept krta h, all incoming request pass through this filter
+     * 1. Request ko intercept(/stop/prevent) krta h, all incoming request pass through this filter
      * 2. Response ko bhi intercept krta h, Service response send krti h to bo bhi GlobalFilter se hoker jaati h.
      */
 

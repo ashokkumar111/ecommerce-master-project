@@ -1,0 +1,12 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092   #Kafka broker address
+
+    consumer:
+      group-id: inventory-group     #Identifies the consumer group
+      auto-offset-reset: earliest   #eads from the earliest available offset when no valid committed offset exists
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer  #Converts message keys from bytes to strings
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer  #Converts JSON message values into Java objects
+      properties:
+        spring.json.trusted.packages: "*"  #Allows JSON deserialization for classes in any package
+

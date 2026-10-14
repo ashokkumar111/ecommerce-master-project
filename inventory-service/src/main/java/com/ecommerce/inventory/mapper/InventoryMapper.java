@@ -1,0 +1,30 @@
+package com.ecommerce.inventory.mapper;
+
+
+import com.ecommerce.inventory.dto.InventoryRequest;
+import com.ecommerce.inventory.dto.InventoryResponse;
+import com.ecommerce.inventory.entity.Inventory;
+import org.springframework.stereotype.Component;
+
+@Component
+public class InventoryMapper {
+
+    public Inventory toEntity(InventoryRequest request){
+        Inventory inventory=new Inventory();
+        inventory.setSkuCode(request.getSkuCode());
+        inventory.setQuantity(request.getQuantity());
+        return inventory;
+    }
+
+    public InventoryResponse toResponse(Inventory inventory){
+       return InventoryResponse.builder()
+                .skuCode(inventory.getSkuCode())
+                .inStock(inventory.getQuantity()>0)
+                .availableQuantity(inventory.getQuantity())
+                .build();
+
+    }
+
+
+
+}

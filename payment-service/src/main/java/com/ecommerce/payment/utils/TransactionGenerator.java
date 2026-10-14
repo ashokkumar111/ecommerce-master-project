@@ -1,0 +1,9 @@
+package com.ecommerce.payment.utils;
+
+import java.util.UUID;
+
+public class TransactionGenerator {
+    public static String generate() {
+        return "txn-"+ UUID.randomUUID() ;
+    }
+}
