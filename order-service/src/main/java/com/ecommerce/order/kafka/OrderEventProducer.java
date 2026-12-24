@@ -11,8 +11,6 @@ import org.springframework.stereotype.Service;
  * Example:-kafkaTemplate.send("topic_name","key","value");
  **/
 
-
-/*
 @Service
 public class OrderEventProducer {
     public KafkaTemplate<String, OrderPlaceEvent> kafkaTemplate;
@@ -28,4 +26,4 @@ public class OrderEventProducer {
                 event
         );
     }
-}*/
+}

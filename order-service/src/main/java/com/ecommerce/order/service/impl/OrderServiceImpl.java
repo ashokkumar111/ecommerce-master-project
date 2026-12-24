@@ -6,10 +6,13 @@ import com.ecommerce.order.dto.OrderRequest;
 import com.ecommerce.order.dto.OrderResponse;
 import com.ecommerce.order.entity.Order;
 import com.ecommerce.order.event.OrderPlaceEvent;
+
+import com.ecommerce.order.kafka.OrderEventProducer;
 import com.ecommerce.order.mapper.OrderMapper;
 import com.ecommerce.order.repository.OrderRepository;
 import com.ecommerce.order.service.OrderService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -21,7 +24,8 @@ public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
     private final OrderMapper orderMapper;
     private final InventoryFeignClient inventoryFeignClient;
-   // private final OrderEventProducer eventProducer;
+    private final OrderEventProducer eventProducer;
+
     @Override
     public OrderResponse PlaceOrder(OrderRequest request) {
        InventoryResponse inventory= inventoryFeignClient.isInStock(request.getSkuCode());
@@ -42,7 +46,7 @@ public class OrderServiceImpl implements OrderService {
         event.setSkuCode(request.getSkuCode());
         event.setQuantity(request.getQuantity());
         event.setEventTime(LocalDateTime.now());
-        //eventProducer.sendOrderEvent(event);
+        eventProducer.sendOrderEvent(event);
 
         return orderMapper.toResponse(order);
     }

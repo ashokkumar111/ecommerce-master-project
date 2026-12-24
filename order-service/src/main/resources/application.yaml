@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092 #  Kafka server(Kafka broker) address where producer send or store data
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  # Bellow configuration for tracing micro service
+management:
+  tracing:
+    sampling:
+      probability: 1.0    # Sample 100% of traces
+
+    export:
+      zipkin:
+       endpoint: http://localhost:9411/api/v2/spans
+
+
+
+
+

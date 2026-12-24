@@ -86,6 +86,8 @@ public class JwtGatewayFilter implements GatewayFilter, Ordered {
                 .build();
 
         return chain.filter(exchange.mutate().request(modifyRequest).build());
+         // tata mg
+        // rainbow-->
     }
 
 

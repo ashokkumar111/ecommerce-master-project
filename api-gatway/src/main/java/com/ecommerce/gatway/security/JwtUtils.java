@@ -22,7 +22,7 @@ public class JwtUtils {
          *  hoti h **/
     }
 
-    public Claims extractClaims(String token){  /**This method verify token base on secrete key **/
+    public Claims extractClaims(String token){  /** This method verify token base on secrete key **/
       return  Jwts.parser().verifyWith(key)
               .build()
               .parseSignedClaims(token)

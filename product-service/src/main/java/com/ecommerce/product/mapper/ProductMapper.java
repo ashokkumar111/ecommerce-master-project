@@ -18,7 +18,9 @@ public class ProductMapper {
                 .quantity(product.getQuantity())
                 .brand(product.getBrand())
                 .imageUrl(product.getImageUrl())
-                .categoryId(product.getCategory().getId())
+                .categoryId(
+                        product.getCategory()!=null ? product.getCategory().getId() : null
+                )
                 .build();
     }
 

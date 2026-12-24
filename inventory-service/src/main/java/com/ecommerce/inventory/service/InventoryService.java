@@ -34,7 +34,7 @@ public class InventoryService {
     }
     @Transactional
     public void updateStock(OrderPlaceEvent event){
-        if (processedOrderRepository.existByOrderId(event.getOrderId())){
+        if (processedOrderRepository.existsByOrderId(event.getOrderId())){
             //here order_id already processed, so it will return from here
             return;
         }

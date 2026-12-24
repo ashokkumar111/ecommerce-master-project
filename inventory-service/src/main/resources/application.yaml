@@ -9,4 +9,5 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer  #Converts JSON message values into Java objects
       properties:
         spring.json.trusted.packages: "*"  #Allows JSON deserialization for classes in any package
-
+        spring.json.value.default.type: com.ecommerce.inventory.event.OrderPlaceEvent
+        spring.json.use.type.headers: false

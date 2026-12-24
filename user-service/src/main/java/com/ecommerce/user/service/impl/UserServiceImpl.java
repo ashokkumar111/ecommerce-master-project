@@ -22,8 +22,7 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
-    @NonNull
-    private UserMapper userMapper;
+    private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final AuthMapper authMapper;
@@ -53,7 +52,8 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponseDto getById(Long id) {
-        User user= userRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("User not found. "+id));
+        User user = userRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("User not found. "+id));
+
         return userMapper.toUserResponseDto(user);
     }
 }

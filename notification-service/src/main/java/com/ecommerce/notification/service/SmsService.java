@@ -13,7 +13,7 @@ public class SmsService {
     @Value("${twilio.from-number}")
     private String fromNumber;
 
-    public void sendMessage(String to, String message){
+    public void sendMessage(String to, String message) {
         Message.creator(new PhoneNumber(to), new PhoneNumber(fromNumber), message).create();
 
     }

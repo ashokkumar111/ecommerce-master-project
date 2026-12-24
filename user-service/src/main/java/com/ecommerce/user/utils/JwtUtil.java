@@ -18,18 +18,18 @@ public class JwtUtil {
    // private final Key key;
     private final SecretKey key;
     private final long jwtExpiration;
-    public JwtUtil(
-            @Value("${app.jwt.secret}") String secret, @Value("${app.jwt.expiration}") long jwtExpiration) {
+    public JwtUtil(@Value("${app.jwt.secret}") String secret, @Value("${app.jwt.expiration}") long jwtExpiration) {
         this.key = Keys.hmacShaKeyFor(secret.getBytes());
         this.jwtExpiration = jwtExpiration;
     }
  public String generateToken(long userId, String email, String role){
+        long now=System.currentTimeMillis();
        return Jwts.builder()
              .subject(String.valueOf(userId))
              .claim("email",email)
              .claim("role",role)
-             .issuedAt(new Date(System.currentTimeMillis()))
-               .expiration(new Date(System.currentTimeMillis() + jwtExpiration))
+             .issuedAt(new Date(now))
+               .expiration(new Date(now + jwtExpiration))
                 //.signWith(key, SignatureAlgorithm.HS256) //this for till JWT version 0.11.5,
                 .signWith(key)
                 .compact();
